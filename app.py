@@ -571,7 +571,8 @@ def deliver(msg):
             server.login(SMTP_USER, SMTP_PASSWORD)
             server.send_message(msg)
         return "Sent"
-    except Exception:
+    except Exception as e:
+      print("EMAIL FAILED:", repr(e), flush=True)
         return "Failed"
 
 
