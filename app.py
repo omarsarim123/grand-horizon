@@ -572,7 +572,7 @@ def deliver(msg):
             server.send_message(msg)
         return "Sent"
     except Exception as e:
-      print("EMAIL FAILED:", repr(e), flush=True)
+        print("EMAIL FAILED:", repr(e), flush=True)
         return "Failed"
 
 
