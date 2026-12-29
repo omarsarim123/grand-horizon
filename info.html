@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ p[0] }} - {{ hotel_name }}{% endblock %}
+{% block content %}
+<h1>{{ p[0] }}</h1>
+<p>{{ p[1] }}</p>
+{% if pics %}<div class="gallery">{% for f in pics %}<img src="{{ url_for('static', filename=f) }}" alt="Hotel photo">{% endfor %}</div>
+{% else %}
+<div class="split">
+  <div class="split-text">{% for h, t in p[2] %}<div class="card"><h3>{{ h }}</h3><p>{{ t }}</p></div>{% endfor %}
+  {% if slug == 'offers' %}<a class="btn btn-brass" href="{{ url_for('online_booking') }}">Book with a code</a>{% endif %}</div>
+  <div class="split-photo"><img src="{{ url_for('static', filename=p[3]) }}" alt="{{ p[0] }}"></div>
+</div>{% endif %}
+{% endblock %}
