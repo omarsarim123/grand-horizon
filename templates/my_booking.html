@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My booking - {{ hotel_name }}{% endblock %}
+{% block content %}
+<h1>Find my booking</h1>
+<form method="post" class="card form-grid narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Booking number <input type="text" name="booking_id" placeholder="B001" required></label>
+  <label>Phone number used to book <input type="tel" name="phone" required></label>
+  <button class="btn btn-brass">Show my booking</button>
+  <p class="note">To change or cancel, contact the front desk with your booking number.</p>
+</form>
+{% if bill %}<h2>Status: {{ bill.booking.status }}</h2>{% include "_invoice.html" %}{% endif %}
+{% endblock %}

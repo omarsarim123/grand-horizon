@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ rtype }} room - {{ hotel_name }}{% endblock %}
+{% block content %}
+<div class="split">
+  <div class="split-photo"><img src="{{ url_for('static', filename=image) }}" alt="{{ rtype }} room"></div>
+  <div class="split-text">
+    <h1>{{ rtype }} room</h1>
+    <p class="bigscore">{{ price|money }}<small> per night</small></p>
+    <p>{{ info[0] }} &middot; {{ info[1] }} &middot; {{ info[2] }} &middot; sleeps {{ cap }}</p>
+    <p class="chips">{% for x in info[3] %}<span>{{ x }}</span>{% endfor %}</p>
+    <a class="btn btn-brass" href="{{ url_for('online_booking', room=free[0]) }}">Book a {{ rtype }} room</a>
+    <p class="note">{{ free|length }} rooms of this type: {{ free|join(', ') }}.</p>
+  </div>
+</div>
+<section class="card"><h2>{{ rtype }} room reviews{% if st.count %}: {{ st.avg }} out of 5{% endif %}</h2>{% set rows = rows %}{% include "_review_list.html" %}</section>
+{% endblock %}
